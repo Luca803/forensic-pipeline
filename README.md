@@ -365,4 +365,5 @@ It relies on third-party forensic libraries under their own licenses (MIT, Apach
 some external tools, GPL). Components that are permissively or weakly-copyleft licensed
 (MIT/Apache/LGPL) are linked/imported directly; strong-copyleft tools (GPL/AGPL, e.g. Plaso,
 `sleuthkit`/`foremost` CLIs) are invoked **only as external processes**. See
-[`docs/LIBRARIES.md`](docs/LIBRARIES.md) for the per-component breakdown.
+[`docs/LIBRARIES.md`](docs/LIBRARIES.md) for the per-component breakdown and
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for the full third-party notices.

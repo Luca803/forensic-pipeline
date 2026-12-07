@@ -1,5 +1,8 @@
 # Libraries, external tools and licenses
 
+> For the formal third-party notices (every component and its license), see
+> [`../THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md).
+
 ## Licensing policy
 
 `afef_metadati` itself is **GPL-3.0-or-later**. Its dependencies are composed so that licenses stay
