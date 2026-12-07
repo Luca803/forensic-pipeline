@@ -1,0 +1,68 @@
+# Un solo servizio: l'ambiente del prototipo. I comandi si lanciano "a consumo" con
+#   docker compose run --rm app <comando>
+# oppure, piu' comodo, con la scorciatoia ./run.sh
+# Tika non e' un servizio separato: parte da se' dentro il container quando serve (lo gestisce
+# estrai_testo.py tramite TIKA_SERVER_JAR). Nessun comando Tika da dare a mano.
+services:
+  app:
+    build: .
+    image: tir-tes:latest
+    working_dir: /app
+    volumes:
+      - ./src:/app/src                 # il codice: modifiche immediate, nessun rebuild
+      - ${TIR_TES_EVIDENZE:-./test_data}:/app/test_data:ro  # evidenze: default ./test_data, override con TIR_TES_EVIDENZE (sola lettura)
+    # niente 'ports': Tika resta interno al container, non serve esporlo all'host
+
+  # L'APP (interfaccia NiceGUI) in modalita' BROWSER: si apre su http://localhost:8080.
+  # Niente webview nativo nel container (APP_NATIVE=0) -> nessuna dipendenza Qt/GTK nell'immagine.
+  # UI legacy: usa la stessa porta 8080 di 'webui' (SPA Vue), quindi NON deve auto-avviarsi
+  # insieme. E' sotto il profilo "legacy": 'docker compose up' NON la avvia; per usarla
+  #   docker compose --profile legacy up webapp   (oppure: docker compose up webapp, esplicito).
+  webapp:
+    profiles: ["legacy"]
+    build: .
+    image: tir-tes:latest
+    working_dir: /app
+    environment:
+      - APP_NATIVE=0                   # forza la modalita' browser (nel container non c'e' webview)
+      - APP_HOST=0.0.0.0               # esposto solo su 127.0.0.1 dell'host tramite mapping porta
+      - APP_ALLOWED_ROOTS=/app/test_data:/home/forense/casi-forensi
+      - PYTHONPATH=/app/src
+    command: python3 -m app.ui.app
+    ports:
+      - "127.0.0.1:8080:8080"          # UI esposta solo su loopback locale dell'host
+    volumes:
+      - ./src:/app/src
+      - ${TIR_TES_EVIDENZE:-./test_data}:/app/test_data:ro  # evidenze: default ./test_data, override con TIR_TES_EVIDENZE (sola lettura)
+      - ./casi-docker:/home/forense/casi-forensi   # i casi prodotti persistono qui sull'host
+    # Nota: Plaso dall'app richiede Docker sull'host e qui non e' disponibile (no Docker-in-Docker):
+    # l'estrattore 'plaso' semplicemente non comparira'. Gli altri estrattori funzionano.
+
+  api:
+    build: .
+    image: tir-tes:latest
+    working_dir: /app
+    environment:
+      - TIR_TES_API_HOST=0.0.0.0
+      - TIR_TES_API_PORT=8000
+      - TIR_TES_CASES_ROOT=/home/forense/casi-forensi
+      - TIR_TES_ALLOWED_INPUT_ROOTS=/app/test_data:/home/forense/casi-forensi
+      - TIR_TES_API_KEY=${TIR_TES_API_KEY:-}
+      - PYTHONPATH=/app/src
+    command: python3 -m app.api.cli
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./src:/app/src
+      - ${TIR_TES_EVIDENZE:-./test_data}:/app/test_data:ro   # evidenze: default ./test_data, override con TIR_TES_EVIDENZE
+      - ./casi-docker:/home/forense/casi-forensi
+
+  # SPA Vue/Quasar servita da nginx; /api viene inoltrato al servizio 'api' (rete compose).
+  # NB: la porta 8080 e' la stessa di 'webapp' (NiceGUI): non avviarli insieme.
+  webui:
+    build:
+      context: ./webui
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api

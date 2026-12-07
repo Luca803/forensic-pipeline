@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Analisi forense
+GenericName=Analisi di evidenze forensi
+Comment=Apri un'evidenza (cartella/archivio/file), estrai e cerca in un caso
+Exec=/opt/afef_metadati/avvia_app.sh
+Icon=/opt/afef_metadati/src/app/ui/icona.svg
+Terminal=false
+Categories=System;Security;
+Keywords=forense;forensics;E01;backup;mobile;caso;
+StartupNotify=true

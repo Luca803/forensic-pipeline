@@ -1,0 +1,91 @@
+# Byte-compiled / cache Python
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+
+# Build, packaging e installazioni editable (pip install -e ., wheel, Poetry)
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+*.whl
+
+# Ambienti virtuali e configurazioni Python locali
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+.python-version
+
+# Test, coverage e cache strumenti di analisi
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.hypothesis/
+
+# Variabili d'ambiente e segreti locali (es. TIR_TES_API_KEY)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dati di test forensi: si versiona solo la struttura delle cartelle (.gitkeep),
+# mai i campioni binari, gli archivi o il file SHA256SUMS generato in locale.
+test_data/**
+!test_data/**/
+!test_data/**/.gitkeep
+
+# Output generati dagli script, Tika server JAR, casi forensi e DB/log runtime
+src/*/output/
+/tools/
+/casi-docker/
+/casi-forensi/
+/casi/
+.nicegui/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+*.jsonl
+docker-compose.override.yml
+
+# IDE, editor, file temporanei e sistema operativo
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.tmp
+*.part
+/tmp/
+/temp/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.directory
+
+# Node / frontend build (SPA Vue in webui/): dipendenze e artefatti di build non versionati
+node_modules/
+webui/node_modules/
+webui/dist/
+npm-debug.log*
+yarn-error.log*

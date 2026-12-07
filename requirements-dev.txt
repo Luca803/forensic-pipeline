@@ -1,0 +1,8 @@
+# Dipendenze di sviluppo e test (pytest + client ASGI httpx per test REST API).
+# Uso:
+#   pip install -r requirements.txt -r requirements-dev.txt
+# oppure per test senza binding disco C/C++:
+#   pip install -r requirements-core.txt -r requirements-dev.txt
+
+pytest>=9.1.1,<10.0.0
+httpx>=0.27,<1.0

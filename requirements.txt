@@ -1,0 +1,40 @@
+# Dipendenze complete per eseguire tutta la pipeline forense, l'SDK (tir_tes),
+# la REST API (tir-tes-api) e l'interfaccia NiceGUI in un virtualenv locale con pip,
+# senza Docker e senza Poetry.
+#
+# Setup rapido:
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#   pip install --no-deps -e .
+#
+# Prerequisiti di sistema opzionali per parità completa con il container Docker:
+#   - Debian/Ubuntu: build-essential zlib1g-dev libssl-dev libbz2-dev liblzma-dev
+#                    libmagic1 sleuthkit foremost tesseract-ocr tesseract-ocr-eng
+#                    tesseract-ocr-ita openjdk-17-jre-headless cryptsetup
+#   - Arch Linux:    base-devel file sleuthkit foremost tesseract tesseract-data-eng
+#                    tesseract-data-ita jre17-openjdk cryptsetup
+#   - Tika server JAR (Office/OLE2): tools/tika/tika-server-standard-3.3.2.jar
+#     (o variabile TIKA_SERVER_JAR).
+#   - Plaso (opzionale): installare in un virtualenv SEPARATO per conflitti di
+#     versione su dfvfs/pytsk3 (es. variabili PLASO_LOG2TIMELINE / PLASO_PSORT).
+
+-r requirements-core.txt
+
+pytsk3>=20260715,<20260716
+dfvfs>=20260924,<20260925
+libewf-python>=20260924,<20260925
+libvmdk-python>=20260714,<20260715
+libvhdi-python>=20260901,<20260902
+libqcow-python>=20260703,<20260704
+libbde-python>=20260916,<20260917
+libluksde-python>=20260902,<20260903
+libvshadow-python>=20260714,<20260715
+libfsntfs-python>=20260827,<20260828
+libpff-python>=20231205
+libevtx-python>=20260705,<20260706
+libevt-python>=20260705,<20260706
+libscca-python>=20260527,<20260528
+liblnk-python>=20260525,<20260526
+libfwsi-python>=20240406
+libesedb-python>=20240420

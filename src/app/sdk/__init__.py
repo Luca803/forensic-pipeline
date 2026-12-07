@@ -1,0 +1,52 @@
+"""SDK Python embeddable per orchestrare casi e pipeline forensi."""
+from .client import ForensicsClient
+from .exceptions import (
+    AuthenticationError,
+    CaseExistsError,
+    CaseNotFoundError,
+    InvalidPathError,
+    JobConflictError,
+    JobNotFoundError,
+    JobStateError,
+    TirTesError,
+)
+from .models import (
+    CaseInfo,
+    CaseSummary,
+    EvidenceInfo,
+    ExportResult,
+    FileInfo,
+    FileListResult,
+    JobState,
+    JobStatus,
+    PipelineConfig,
+    PipelinePhase,
+    RecordItem,
+    SearchFilters,
+    SearchResult,
+)
+
+__all__ = [
+    "ForensicsClient",
+    "PipelineConfig",
+    "JobState",
+    "PipelinePhase",
+    "JobStatus",
+    "CaseSummary",
+    "CaseInfo",
+    "EvidenceInfo",
+    "FileInfo",
+    "FileListResult",
+    "SearchFilters",
+    "RecordItem",
+    "SearchResult",
+    "ExportResult",
+    "TirTesError",
+    "CaseNotFoundError",
+    "CaseExistsError",
+    "JobNotFoundError",
+    "JobStateError",
+    "JobConflictError",
+    "InvalidPathError",
+    "AuthenticationError",
+]

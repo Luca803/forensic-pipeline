@@ -1,0 +1,8 @@
+# Dipendenze opzionali per finestra desktop nativa Qt/WebEngine (NiceGUI native mode).
+# Uso:
+#   pip install -r requirements.txt -r requirements-desktop.txt
+
+pywebview>=6.2.1,<7.0.0
+pyqt6>=6.11.0,<7.0.0
+pyqt6-webengine>=6.11.0,<7.0.0
+qtpy>=2.4.3,<3.0.0

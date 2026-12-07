@@ -1,0 +1,30 @@
+# Dipendenze core (pure Python / wheel binari, nessun compilatore C richiesto).
+# Coprono: SDK Python (tir_tes), REST API (FastAPI/Uvicorn), UI web (NiceGUI),
+# analisi filesystem/archivi/directory locali, mobile (iOS iTunes anche cifrato,
+# Android .ab, FFS, UFDR, Telegram Desktop), SQLite/cancellati, PDF/Tika, media/OCR,
+# registry/OLE Windows (regipy, olefile).
+#
+# Installazione leggera (senza binding C per immagini disco E01/VMDK/NTFS/PST):
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip
+#   pip install -r requirements-core.txt
+#   pip install --no-deps -e .
+
+pycryptodome>=3.20,<4.0
+iphone-backup-decrypt>=0.11.2,<0.12.0
+python-magic>=0.4.27,<0.5.0
+pypdf>=6.19.0,<7.0.0
+charset-normalizer>=3.5.2,<4.0.0
+fonttools>=4.66.1,<5.0.0
+tika>=3.3.2,<4.0.0
+requests>=2.34.2,<3.0.0
+pillow>=12.3.0,<13.0.0
+imagehash>=4.3.2,<5.0.0
+pi-heif>=1.4.0,<2.0.0
+pytesseract>=0.3.13,<0.4.0
+regipy>=6.5.0,<7.0.0
+olefile>=0.47,<1.0
+pydantic>=2.7,<3.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+nicegui>=3.18.0,<4.0.0

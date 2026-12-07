@@ -1,0 +1,9 @@
+# Il contesto di build deve restare piccolo: dati e output NON entrano nell'immagine
+# (si montano come volumi). All'immagine servono solo pyproject.toml e poetry.lock.
+.git/
+.venv/
+test_data/
+tools/
+src/*/output/
+**/__pycache__/
+*.pyc
