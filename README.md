@@ -1,10 +1,15 @@
-# afef_metadati — from forensic image to indexable data
+# Read-only forensic pipeline
 
-**afef_metadati** is a read-only forensic analysis pipeline that turns heterogeneous digital
-evidence into a searchable, exportable dataset. It **discovers**, **opens in read-only mode** and
-**extracts content, artifacts and timelines** from disk images, email archives, mobile backups and
-extractions, application databases, media files and mixed folders — then indexes the results in
-**SQLite + FTS5** and exports them to **JSONL / Markdown** with **SHA-256** verification.
+*From forensic image to indexable data.*
+
+A read-only digital-forensics toolkit that turns heterogeneous digital evidence into a searchable,
+exportable dataset. It **discovers**, **opens in read-only mode** and **extracts content, artifacts
+and timelines** from disk images, email archives, mobile backups and extractions, application
+databases, media files and mixed folders — then indexes the results in **SQLite + FTS5** and exports
+them to **JSONL / Markdown** with **SHA-256** verification.
+
+> **Python package:** `tir_tes` · **REST API console script:** `tir-tes-api` · **engine:**
+> [`src/app/motore/`](src/app/motore/).
 
 The project is built around a single shared engine ([`src/app/motore/`](src/app/motore/)) exposed
 through five interchangeable usage modes, so the same forensic logic can be driven from a web UI, a

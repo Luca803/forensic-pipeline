@@ -5,7 +5,7 @@
 
 ## Licensing policy
 
-`afef_metadati` itself is **GPL-3.0-or-later**. Its dependencies are composed so that licenses stay
+This project itself is **GPL-3.0-or-later**. Its dependencies are composed so that licenses stay
 compatible:
 
 - **Permissive / weak copyleft** (MIT, Apache-2.0, BSD, LGPL) components are imported/linked

@@ -1,6 +1,6 @@
 # Third-party notices and licenses
 
-**afef_metadati** is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE)). It builds on
+This project is licensed under **GPL-3.0-or-later** (see [`LICENSE`](LICENSE)). It builds on
 third-party components that remain governed by **their own** licenses. This file lists those
 components and how they are used; it does not relicense any of them.
 

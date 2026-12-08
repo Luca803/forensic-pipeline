@@ -1,6 +1,6 @@
 # Architecture
 
-`afef_metadati` is built around a single shared engine ([`src/app/motore/`](../src/app/motore/)).
+The project is built around a single shared engine ([`src/app/motore/`](../src/app/motore/)).
 Every usage mode (SPA, NiceGUI UI, SDK, REST API, CLI) drives the same engine; the readers are never
 duplicated.
 

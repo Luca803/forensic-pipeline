@@ -1,7 +1,7 @@
 [project]
 name = "tir-tes"
 version = "0.1.0"
-description = "afef_metadati — read-only forensic pipeline: from forensic image to indexable data"
+description = "Read-only forensic pipeline: from forensic image to indexable data"
 license = "GPL-3.0-or-later"
 readme = "README.md"
 authors = [
