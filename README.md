@@ -11,6 +11,8 @@ them to **JSONL / Markdown** with **SHA-256** verification.
 > **Python package:** `tir_tes` · **REST API console script:** `tir-tes-api` · **engine:**
 > [`src/app/motore/`](src/app/motore/).
 
+_This repository is a university internship project by Luca Marinelli._
+
 The project is built around a single shared engine ([`src/app/motore/`](src/app/motore/)) exposed
 through five interchangeable usage modes, so the same forensic logic can be driven from a web UI, a
 library, an HTTP API or the command line.
